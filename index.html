@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Дмитрий & Екатерина | Свадебное приглашение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --olive: #8a9b5e;
+            --olive-light: #b2c48b;
+            --olive-pale: #eef3e4;
+            --bg: #f9fbf5;
+            --text: #2d3a1f;
+            --text-light: #5a6b3e;
+            --border-light: #dfe7d2;
+            --heart-color: #b5c48a;
+            --success: #7c9e6e;
+            --error: #c97a6e;
+        }
+
+        body {
+            background: #d3dbc4;
+            font-family: 'Georgia', 'Times New Roman', 'Playfair Display', serif;
+            scroll-behavior: smooth;
+        }
+
+        .wrapper {
+            max-width: 580px;
+            margin: 0 auto;
+            background: var(--bg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- КОНТУРНЫЕ ЦВЕТЫ ПО ВСЕМУ ПЕРИМЕТРУ --- */
+        .floral-decor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: visible;
+        }
+
+        .floral-flower {
+            position: absolute;
+            transition: opacity 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            width: auto;
+            height: auto;
+            opacity: 0.85;
+        }
+
+        /* Углы */
+        .flower-tl { top: -5px; left: -5px; width: 120px; transform: rotate(-8deg); }
+        .flower-tr { top: -5px; right: -5px; width: 120px; transform: rotate(10deg); }
+        .flower-bl { bottom: -5px; left: -5px; width: 120px; transform: rotate(6deg); }
+        .flower-br { bottom: -5px; right: -5px; width: 120px; transform: rotate(-12deg); }
+
+        /* Левый бок */
+        .flower-ml1 { top: 15%; left: -8px; width: 90px; transform: rotate(15deg); }
+        .flower-ml2 { top: 40%; left: -8px; width: 85px; transform: rotate(-10deg); }
+        .flower-ml3 { top: 65%; left: -8px; width: 90px; transform: rotate(20deg); }
+        .flower-ml4 { bottom: 15%; left: -8px; width: 85px; transform: rotate(-5deg); }
+
+        /* Правый бок */
+        .flower-mr1 { top: 12%; right: -8px; width: 90px; transform: rotate(-18deg); }
+        .flower-mr2 { top: 38%; right: -8px; width: 85px; transform: rotate(12deg); }
+        .flower-mr3 { top: 62%; right: -8px; width: 90px; transform: rotate(-22deg); }
+        .flower-mr4 { bottom: 12%; right: -8px; width: 85px; transform: rotate(8deg); }
+
+        /* Верх и низ */
+        .flower-top-c { top: 30px; left: 50%; transform: translateX(-50%); width: 70px; opacity: 0.7; }
+        .flower-bottom-c { bottom: 30px; left: 50%; transform: translateX(-50%) rotate(180deg); width: 70px; opacity: 0.7; }
+
+        /* Декоративные цветы внутри */
+        .flower-in1 { top: 25%; left: 12%; width: 55px; transform: rotate(25deg); opacity: 0.6; }
+        .flower-in2 { top: 28%; right: 12%; width: 55px; transform: rotate(-25deg); opacity: 0.6; }
+        .flower-in3 { bottom: 30%; left: 10%; width: 55px; transform: rotate(-15deg); opacity: 0.6; }
+        .flower-in4 { bottom: 28%; right: 10%; width: 55px; transform: rotate(15deg); opacity: 0.6; }
+        .flower-in5 { top: 75%; left: 15%; width: 60px; transform: rotate(10deg); opacity: 0.55; }
+        .flower-in6 { top: 72%; right: 15%; width: 60px; transform: rotate(-10deg); opacity: 0.55; }
+
+        @media (max-width: 640px) {
+            .flower-tl, .flower-tr, .flower-bl, .flower-br { width: 85px; }
+            .flower-ml1, .flower-ml2, .flower-ml3, .flower-ml4,
+            .flower-mr1, .flower-mr2, .flower-mr3, .flower-mr4 { width: 60px; }
+            .flower-top-c, .flower-bottom-c { width: 50px; }
+            .flower-in1, .flower-in2, .flower-in3, .flower-in4, .flower-in5, .flower-in6 { width: 40px; }
+        }
+
+        .delicate-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--olive-light), transparent);
+            width: 120px;
+            margin: 20px auto;
+        }
+
+        .leaf-border {
+            text-align: center;
+            padding: 24px 20px 8px;
+            color: var(--olive);
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            opacity: 0.55;
+        }
+
+        .hero {
+            padding: 20px 24px 36px;
+            text-align: center;
+            position: relative;
+            z-index: 6;
+        }
+
+        .invite-label {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 20px;
+        }
+
+        .names {
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: #334022;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+
+        .names span {
+            color: var(--olive);
+            font-weight: 300;
+        }
+
+        .wedding-date {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--text-light);
+            margin: 16px 0 12px;
+        }
+
+        .hero-text {
+            font-style: italic;
+            color: #7b8e58;
+            font-size: 0.95rem;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .countdown-container {
+            background: var(--olive-pale);
+            margin: 16px 24px 28px;
+            padding: 20px 12px;
+            border-radius: 60px;
+            position: relative;
+            z-index: 6;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .timer-item {
+            text-align: center;
+            min-width: 65px;
+        }
+
+        .timer-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--olive);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: #8faa6b;
+            letter-spacing: 1px;
+        }
+
+        .calendar-card {
+            background: white;
+            margin: 0 24px 24px;
+            padding: 20px 12px;
+            border-radius: 32px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-light);
+            text-align: center;
+            position: relative;
+            z-index: 6;
+        }
+
+        .month {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--olive);
+            margin-bottom: 20px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            max-width: 280px;
+            margin: 0 auto;
+            gap: 6px;
+        }
+
+        .weekday {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            color: #b2c290;
+            padding-bottom: 6px;
+        }
+
+        .calendar-day {
+            font-size: 0.85rem;
+            padding: 6px 0;
+            color: #4a5c31;
+            border-radius: 40px;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wedding-day {
+            position: relative;
+            color: #7c8f50;
+            font-weight: 700;
+        }
+
+        .wedding-day::after {
+            content: "♥";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            color: var(--heart-color);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wedding-day span {
+            position: relative;
+            z-index: 1;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #516a2e;
+        }
+
+        .collage-duo {
+            margin: 0 24px 24px;
+            display: flex;
+            gap: 0;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.12);
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            position: relative;
+            z-index: 6;
+        }
+
+        .collage-item {
+            flex: 1;
+            display: block;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            background: #eef2e6;
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .collage-duo:hover .collage-item img {
+            transform: scale(1.02);
+        }
+
+        .collage-item:first-child {
+            border-right: 1px solid rgba(223, 231, 210, 0.6);
+        }
+
+        .info-card {
+            margin: 24px;
+            padding: 28px 20px;
+            background: white;
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+            text-align: center;
+            position: relative;
+            z-index: 6;
+        }
+
+        .info-title {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 20px;
+        }
+
+        .place {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        .place strong {
+            font-weight: 500;
+            color: #5e7540;
+        }
+
+        .time-block {
+            margin: 20px 0 12px;
+            background: #f4f8ec;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .dresscode-note {
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: #98a86f;
+            font-style: italic;
+        }
+
+        .map-wrapper {
+            margin: 0 24px 24px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-light);
+            position: relative;
+            z-index: 6;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            display: block;
+        }
+
+        .map-caption {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 10px;
+            background: #fcfdf7;
+            color: #889b60;
+        }
+
+        .rsvp-card {
+            margin: 24px;
+            padding: 28px 24px;
+            background: white;
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+            position: relative;
+            z-index: 6;
+        }
+
+        .rsvp-title {
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 28px;
+        }
+
+        .rsvp-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .rsvp-form input,
+        .rsvp-form textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid #dee6d0;
+            border-radius: 48px;
+            font-family: 'Georgia', serif;
+            background: #fffef9;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .rsvp-form input:focus,
+        .rsvp-form textarea:focus {
+            outline: none;
+            border-color: var(--olive-light);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #50622f;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            width: 16px;
+            margin: 0;
+        }
+
+        button {
+            background: var(--olive);
+            border: none;
+            padding: 12px;
+            border-radius: 48px;
+            color: white;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #7a8c51;
+        }
+
+        button:disabled {
+            background: #bdc7a3;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 48px;
+            font-size: 0.85rem;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .form-message.success {
+            background: #eff5e9;
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .form-message.error {
+            background: #fef0ed;
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 48px;
+            font-size: 0.8rem;
+            color: #b8c898;
+            border-top: 1px solid var(--border-light);
+            position: relative;
+            z-index: 6;
+            background: var(--bg);
+        }
+
+        .fade-on-scroll {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .calendar-day:not(.wedding-day):hover {
+            background: #f0f6e9;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- ЦВЕТЫ РАССТАВЛЕНЫ ПО ВСЕМУ ПЕРИМЕТРУ -->
+    <div class="floral-decor">
+        <!-- 4 угла -->
+        <img class="floral-flower flower-tl" src="цветы 1 1.png" alt="цветок">
+        <img class="floral-flower flower-tr" src="цветы 2 1.png" alt="цветок">
+        <img class="floral-flower flower-bl" src="цветы 3 1.png" alt="цветок">
+        <img class="floral-flower flower-br" src="цветы 1 1.png" alt="цветок">
+
+        <!-- Левый бок (4 цветка) -->
+        <img class="floral-flower flower-ml1" src="цветы 2 1.png" alt="цветок">
+        <img class="floral-flower flower-ml2" src="цветы 3 1.png" alt="цветок">
+        <img class="floral-flower flower-ml3" src="цветы 1 1.png" alt="цветок">
+        <img class="floral-flower flower-ml4" src="цветы 2 1.png" alt="цветок">
+
+        <!-- Правый бок (4 цветка) -->
+        <img class="floral-flower flower-mr1" src="цветы 3 1.png" alt="цветок">
+        <img class="floral-flower flower-mr2" src="цветы 1 1.png" alt="цветок">
+        <img class="floral-flower flower-mr3" src="цветы 2 1.png" alt="цветок">
+        <img class="floral-flower flower-mr4" src="цветы 3 1.png" alt="цветок">
+
+        <!-- Верх и низ по центру -->
+        <img class="floral-flower flower-top-c" src="цветы 1 1.png" alt="цветок">
+        <img class="floral-flower flower-bottom-c" src="цветы 2 1.png" alt="цветок">
+
+        <!-- Декоративные цветы внутри по углам контента -->
+        <img class="floral-flower flower-in1" src="цветы 3 1.png" alt="цветок">
+        <img class="floral-flower flower-in2" src="цветы 1 1.png" alt="цветок">
+        <img class="floral-flower flower-in3" src="цветы 2 1.png" alt="цветок">
+        <img class="floral-flower flower-in4" src="цветы 3 1.png" alt="цветок">
+        <img class="floral-flower flower-in5" src="цветы 1 1.png" alt="цветок">
+        <img class="floral-flower flower-in6" src="цветы 2 1.png" alt="цветок">
+    </div>
+
+    <div class="leaf-border">~ ~ ~</div>
+
+    <div class="hero fade-on-scroll">
+        <div class="invite-label">Приглашение</div>
+        <h1 class="names">Дмитрий <span>&</span> Екатерина</h1>
+        <div class="wedding-date">11 сентября 2026</div>
+        <div class="delicate-line"></div>
+        <p class="hero-text">С радостью приглашаем вас разделить с нами день, наполненный теплом и счастьем</p>
+    </div>
+
+    <div class="countdown-container fade-on-scroll">
+        <div class="countdown">
+            <div class="timer-item"><span class="timer-number" id="days">00</span><span class="timer-label">дней</span></div>
+            <div class="timer-item"><span class="timer-number" id="hours">00</span><span class="timer-label">часов</span></div>
+            <div class="timer-item"><span class="timer-number" id="minutes">00</span><span class="timer-label">минут</span></div>
+            <div class="timer-item"><span class="timer-number" id="seconds">00</span><span class="timer-label">секунд</span></div>
+        </div>
+    </div>
+
+    <div class="calendar-card fade-on-scroll">
+        <div class="month">Сентябрь 2026</div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="info-card fade-on-scroll">
+        <div class="info-title">Где и когда</div>
+        <div class="place"><strong>Банкетный зал «Охотник»</strong><br>Курган, д. Лукино,<br>Тайный переулок 7</div>
+        <div class="time-block"><span>Сбор гостей: 15:30</span></div>
+        <div class="dresscode-note">Дресс-код: элегантный вечерний стиль<br>Мы будем рады видеть вас красивыми и вдохновлёнными</div>
+    </div>
+
+    <div class="map-wrapper fade-on-scroll">
+        <iframe 
+            src="https://yandex.com/map-widget/v1/?ll=65.417798%2C55.357972&z=16&pt=65.417798%2C55.357972&what=here" 
+            allowfullscreen="true"
+            loading="lazy">
+        </iframe>
+        <div class="map-caption">📍 Банкетный зал «Охотник» — Тайный переулок 7, д. Лукино</div>
+    </div>
+
+    <div class="rsvp-card fade-on-scroll">
+        <div class="rsvp-title">Подтверждение присутствия</div>
+        <form id="rsvpForm" class="rsvp-form">
+            <input type="text" name="Имя_Фамилия" id="fullName" placeholder="Ваше имя и фамилия" required>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="Присутствие" value="Буду присутствовать" required> Буду присутствовать</label>
+                <label class="radio-option"><input type="radio" name="Присутствие" value="Не смогу"> Не смогу</label>
+                <label class="radio-option"><input type="radio" name="Присутствие" value="Пока не уверен"> Пока не могу ответить</label>
+            </div>
+            <textarea name="Пожелания" id="wishes" rows="2" placeholder="Ваши пожелания по напиткам / важные детали"></textarea>
+            <button type="submit" id="submitBtn">Отправить ответ</button>
+            <div id="formMessage"></div>
+        </form>
+    </div>
+
+    <footer>Будем счастливы разделить этот день с вами</footer>
+</div>
+
+<script>
+    // Таймер
+    function updateTimer() {
+        const targetDate = new Date(2026, 8, 11, 15, 30, 0);
+        const now = new Date();
+        const diff = targetDate - now;
+        if (diff <= 0) {
+            const container = document.querySelector('.countdown-container');
+            if (container) container.innerHTML = '<div style="text-align:center; padding:12px; font-style:italic; color:#8a9b5e;">Этот день наступил! Ждём вас с нетерпением</div>';
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // Календарь
+    function buildCalendar() {
+        const year = 2026, month = 8;
+        const firstDayOfMonth = new Date(year, month, 1).getDay();
+        let startOffset = (firstDayOfMonth === 0) ? 6 : firstDayOfMonth - 1;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+        const grid = document.getElementById('calendarGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        weekdays.forEach(day => { const d = document.createElement('div'); d.className = 'weekday'; d.innerText = day; grid.appendChild(d); });
+        for (let i = 0; i < startOffset; i++) { const empty = document.createElement('div'); empty.className = 'calendar-day'; empty.innerText = ''; grid.appendChild(empty); }
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dayDiv = document.createElement('div'); dayDiv.className = 'calendar-day';
+            if (d === 11) { dayDiv.classList.add('wedding-day'); const span = document.createElement('span'); span.innerText = d; dayDiv.appendChild(span); } 
+            else { dayDiv.innerText = d; }
+            grid.appendChild(dayDiv);
+        }
+    }
+    buildCalendar();
+
+    // Анимация
+    const animatedElements = document.querySelectorAll('.fade-on-scroll');
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.2 });
+    animatedElements.forEach(el => observer.observe(el));
+    setTimeout(() => { animatedElements.forEach(el => { const rect = el.getBoundingClientRect(); if (rect.top < window.innerHeight - 100) { el.classList.add('visible'); observer.unobserve(el); } }); }, 200);
+
+        // Форма с Formtorch
+    const form = document.getElementById('rsvpForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMessage = document.getElementById('formMessage');
+    const FORMTORCH_ENDPOINT = 'https://formtorch.com/f/jf673al7pb';
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const nameValue = document.getElementById('fullName').value.trim();
+        if (!nameValue) { 
+            showMessage('Пожалуйста, укажите ваше имя и фамилию', 'error'); 
+            return; 
+        }
+        
+        const radioSelected = document.querySelector('input[name="Присутствие"]:checked');
+        if (!radioSelected) { 
+            showMessage('Пожалуйста, выберите вариант присутствия', 'error'); 
+            return; 
+        }
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+        formMessage.innerHTML = '';
+        
+        const formData = {
+            ФИО: nameValue,
+            Присутствие: radioSelected.value,
+            пожелания: document.getElementById('wishes').value,
+            Время: new Date().toLocaleString('ru-RU')
+        };
+        
+        try {
+            const response = await fetch(FORMTORCH_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            if (response.ok) {
+                showMessage('✨ Спасибо! Ваш ответ успешно отправлен. Ждём вас на свадьбе! ✨', 'success');
+                form.reset();
+            } else {
+                showMessage('❌ Произошла ошибка при отправке. Попробуйте ещё раз.', 'error');
+            }
+        } catch (error) {
+            console.error('Ошибка:', error);
+            showMessage('❌ Ошибка соединения. Проверьте интернет.', 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить ответ';
+        }
+    });
+
+    function showMessage(text, type) { 
+        formMessage.innerHTML = `<div class="form-message ${type}">${text}</div>`; 
+        setTimeout(() => { 
+            if (formMessage.firstChild) { 
+                formMessage.firstChild.style.opacity = '0'; 
+                setTimeout(() => { 
+                    if (formMessage.firstChild && formMessage.firstChild.parentNode === formMessage) 
+                        formMessage.innerHTML = ''; 
+                }, 300); 
+            } 
+        }, 5000); 
+    }
+
+    // Загрузка фото (оставляем как было)
+    const photoLeftSrc = "свадьба.jpg", photoRightSrc = "свадьба 2.jpg";
+    const leftImg = document.getElementById('photoLeft'), rightImg = document.getElementById('photoRight');
+    function setPhoto(img, src) { if (!img) return; const test = new Image(); test.onload = () => { img.src = src; }; test.onerror = () => console.warn(`Фото не загружено: ${src}`); test.src = src; }
+    if (leftImg) setPhoto(leftImg, photoLeftSrc);
+    if (rightImg) setPhoto(rightImg, photoRightSrc);
+</script>
+</body>
+</html>
